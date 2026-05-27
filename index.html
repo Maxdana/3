@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Ймовірність порядку томів</title>
+</head>
+<body>
+
+<h2>Ймовірність правильного порядку томів в межах однієї полички</h2>
+
+<input id="books" placeholder="Кількість томів">
+<button onclick="calculate()">Обчислити</button>
+
+<h3 id="result"></h3>
+
+<script>
+function factorial(n) {
+    let f = 1;
+
+    for (let i = 1; i <= n; i++) {
+        f *= i;
+    }
+
+    return f;
+}
+
+function calculate() {
+    let books = +document.getElementById("books").value;
+
+    let P = 1 / factorial(books);
+
+    document.getElementById("result").innerText =
+        "Ймовірність: " + (P * 100).toFixed(5) + "%";
+}
+</script>
+
+</body>
+</html>
